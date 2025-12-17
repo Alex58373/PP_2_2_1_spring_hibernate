@@ -10,13 +10,13 @@ public class Car {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "modelMashin",length = 100)
+    @Column(length = 100)
     private String model;
 
     @Column(name = "series")
-    Integer series;
+    int series;
 
-    @OneToOne(mappedBy = "car", fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "car", fetch = FetchType.EAGER)
     private User user;
 
     public Car() {}
@@ -24,6 +24,13 @@ public class Car {
     public Car(String model, int series) {
         this.model = model;
         this.series = series;
+    }
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
     public String getModel() {
         return model;
@@ -52,5 +59,11 @@ public class Car {
     public void addUser(User user) {
         this.user = user;
         user.setCar(this);
+    }
+
+    @Override
+    public String toString() {
+        return "{ Model = " + model +
+                ", Series = " + series + "; }" ;
     }
 }

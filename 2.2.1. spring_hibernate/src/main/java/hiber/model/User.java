@@ -19,8 +19,9 @@ public class User {
    @Column(name = "email")
    private String email;
 
-    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @JoinColumn(name = "cars_id", referencedColumnName = "id")
+    @OneToOne(fetch = FetchType.EAGER)
+    @MapsId
+    @JoinColumn(name = "car_id")
     private Car car;
 
 
@@ -73,5 +74,15 @@ public class User {
         if (car != null && car.getUser() != this) {
             car.setUser(this);
         }
+    }
+
+    @Override
+    public String toString() {
+        return "User{ " +
+                "FirstName = '" + firstName + '\'' +
+                ", LastName = '" + lastName + '\'' +
+                ", Email = '" + email + '\'' +
+                ", Car = " + car +
+                " }";
     }
 }
