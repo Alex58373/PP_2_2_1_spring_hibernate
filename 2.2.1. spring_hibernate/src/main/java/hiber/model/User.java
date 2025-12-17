@@ -19,7 +19,12 @@ public class User {
    @Column(name = "email")
    private String email;
 
-   public User() {}
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = "cars_id", referencedColumnName = "id")
+    private Car car;
+
+
+    public User() {}
    
    public User(String firstName, String lastName, String email) {
       this.firstName = firstName;
@@ -58,4 +63,15 @@ public class User {
    public void setEmail(String email) {
       this.email = email;
    }
+
+    public Car getCar() {
+        return car;
+    }
+
+    public void setCar(Car car) {
+        this.car = car;
+        if (car != null && car.getUser() != this) {
+            car.setUser(this);
+        }
+    }
 }
